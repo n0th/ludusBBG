@@ -28,6 +28,17 @@ function wc_pickup_pending_is_local_pickup(WC_Order $order): bool
 }
 
 /**
+ * Declara compatibilidad con HPOS (WooCommerce Custom Order Tables).
+ */
+function wc_pickup_pending_declare_hpos_compatibility(): void
+{
+    if (class_exists(\Automattic\WooCommerce\Utilities\FeaturesUtil::class)) {
+        \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility('custom_order_tables', __FILE__, true);
+    }
+}
+add_action('before_woocommerce_init', 'wc_pickup_pending_declare_hpos_compatibility');
+
+/**
  * Registra el nuevo estado "Pendiente de recoger".
  */
 function wc_pickup_pending_register_status(): void
